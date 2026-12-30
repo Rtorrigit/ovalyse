@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; media-src file: blob:; img-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:">
+<title>Ovalyse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="code">
+<header class="top">
+  <div class="brand">Ovalyse</div>
+  <nav class="modes" role="tablist">
+    <button id="mCode" role="tab">Codage</button>
+    <button id="mList" role="tab">Playlists</button>
+    <button id="mStats" role="tab">Statistiques</button>
+  </nav>
+  <div class="proj"><span id="projName">Projet sans titre</span><span id="projState"></span></div>
+  <div class="spacer"></div>
+  <button id="bUndo" class="ghost" title="Annuler (Ctrl+Z)">Annuler</button>
+  <button id="bRedo" class="ghost" title="Rétablir (Ctrl+Y)">Rétablir</button>
+  <button id="bVideo" class="ghost">Importer une vidéo</button>
+  <button id="bSave" class="primary">Enregistrer</button>
+</header>
+
+<main class="grid">
+  <aside id="lists" class="panel"></aside>
+
+  <section id="stage" class="panel">
+    <div id="drawbar"></div>
+    <div id="screen">
+      <video id="video" preload="auto"></video>
+      <canvas id="ink"></canvas>
+      <div id="banner" hidden></div>
+      <div id="empty">
+        <h1>Importez la vidéo du match</h1>
+        <p>Glissez le fichier ici, ou choisissez-le sur l’ordinateur.<br>Deux mi-temps en deux fichiers ? Sélectionnez les deux ensemble.</p>
+        <div class="row"><button id="eVideo" class="primary big">Importer une vidéo</button><button id="eOpen" class="big">Ouvrir un projet</button></div>
+      </div>
+    </div>
+    <div id="controls">
+      <input id="seek" type="range" min="0" max="1000" step="any" value="0" aria-label="Position dans la vidéo">
+      <div class="row">
+        <button id="cPlay" class="play" aria-label="Lecture"></button>
+        <button data-skip="-5" title="Reculer de 5 s (←)">−5 s</button>
+        <button data-step="-1" title="Image précédente (Maj+←)">−1 im.</button>
+        <button data-step="1" title="Image suivante (Maj+→)">+1 im.</button>
+        <button data-skip="5" title="Avancer de 5 s (→)">+5 s</button>
+        <span id="clock">0:00.0</span>
+        <div class="spacer"></div>
+        <label class="inline"><span class="lbl">Vitesse</span>
+          <select id="rate" title="Vitesse" aria-label="Vitesse"><option>0.25</option><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option><option>3</option><option>4</option></select>
+        </label>
+        <label class="inline" title="Son"><span class="lbl">Son</span> <input id="vol" aria-label="Volume" type="range" min="0" max="1" step="0.05" value="1"></label>
+        <button id="cFull" title="Plein écran (F11)">Plein écran</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="splitV" class="split v" title="Glisser pour redimensionner"></div>
+  <aside id="side" class="panel"></aside>
+  <div id="splitH" class="split h" title="Glisser pour redimensionner"></div>
+  <section id="bottom" class="panel"></section>
+</main>
+<div id="toasts" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
