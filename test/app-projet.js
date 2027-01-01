@@ -33,9 +33,30 @@ suite('projet', async ({ start, ok, near }) => {
   // Fermeture normale : proposition d'enregistrer
   await o.dialogs(null, null, 0);
   const closed = o.app.waitForEvent('close');
-  await o.app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0].close(); });
+  if (process.platform === 'darwin') await o.app.evaluate(({ app }) => { app.quit(); });
+  else await o.app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0].close(); });
   await closed;
   ok(JSON.parse(fs.readFileSync(file, 'utf8')).instances.length === 2, 'enregistré à la fermeture');
+
+  // Mac : le bouton rouge ferme la fenêtre, l'icône du Dock la rouvre, et Cmd+Q refusé laisse tout en place
+  if (process.platform === 'darwin') {
+    o = await start('projet-mac');
+    const shut = o.page.waitForEvent('close');
+    await o.app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0].close(); });
+    await shut;
+    const again = o.app.waitForEvent('window');
+    await o.app.evaluate(({ app }) => { app.emit('activate'); });
+    await o.adopt(await again);
+    await o.video(match());
+    await o.btn('Essai').click();
+    await o.page.waitForFunction(() => window.__ovalyse.S.dirty);
+    await o.page.waitForTimeout(300);
+    await o.dialogs(null, null, 2);
+    await o.app.evaluate(({ app }) => { app.quit(); });
+    await o.page.waitForTimeout(1000);
+    ok(await o.st(() => window.__ovalyse.S.project.instances.length) === 1, 'rien de perdu après « Annuler »');
+    await o.quit();
+  }
 
   // Projet et vidéo déplacés ensemble ; puis vidéo absente
   const d = path.join(DIR, 'deplace');

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { suite, match, DIR } = require('./lib');
 
-suite('stats', async ({ start, ok, near }) => {
+suite('stats', async ({ start, ok, near, shows }) => {
   const L = (...n) => n.map((x) => ({ g: { Nous: 'Équipe', Adversaire: 'Équipe', Gagné: 'Résultat', Perdu: 'Résultat', 'À revoir': '' }[x], n: x }));
   const I = (id, code, color, a, b, ...l) => ({ id, code, color, btn: null, start: a, end: b, labels: L(...l), note: '' });
   let o = await start('stats');
@@ -25,15 +25,15 @@ suite('stats', async ({ start, ok, near }) => {
   await page.locator('#mStats').click();
   const row = async (n) => (await page.locator(`tr[data-row="${n}"] td`).allTextContents()).join('|').replace(/\s/g, ' ');
   // Nombre | Durée | Nous Adversaire | Gagné Perdu | À revoir
-  ok(await row('Mêlée') === '4|0:04|3|1|3|1|1', `ligne Mêlée ${await row('Mêlée')}`);
-  ok(await row('Total') === '7|0:25|4|1|3|2|1', `ligne Total ${await row('Total')}`);
+  await shows(() => row('Mêlée'), '4|0:04|3|1|3|1|1', 'ligne Mêlée');
+  await shows(() => row('Total'), '7|0:25|4|1|3|2|1', 'ligne Total');
   const share = await page.locator('.share-key').innerText();
   ok(/75 %/.test(share) && /25 %/.test(share), `possession ${share}`);
   await o.shot('13-stats');
 
   // Clic sur un chiffre : clips, lecture à la suite, playlist
   await page.locator('tr[data-row="Mêlée"] td').nth(4).locator('button').click();
-  ok((await page.locator('#stTitle').textContent()) === 'Mêlée, Gagné (3)', await page.locator('#stTitle').textContent());
+  await shows(() => page.locator('#stTitle').textContent(), 'Mêlée, Gagné (3)', 'titre des clips');
   await o.shot('14-stats-clips');
   await page.locator('#stPlay').click();
   const seen = [];
@@ -48,12 +48,12 @@ suite('stats', async ({ start, ok, near }) => {
 
   // Filtres et pourcentages
   await page.locator('#stPart').selectOption({ label: '2e mi-temps' });
-  ok(await row('Mêlée') === '2|0:02|1|1|1|1|1', `2e mi-temps ${await row('Mêlée')}`);
+  await shows(() => row('Mêlée'), '2|0:02|1|1|1|1|1', '2e mi-temps');
   await page.locator('#stPart').selectOption('');
   await page.locator('#stLabel').selectOption({ label: 'Seulement « Nous »' });
-  ok(await row('Mêlée') === '3|0:03|3|–|2|1|1', `mêlées à nous ${await row('Mêlée')}`);
+  await shows(() => row('Mêlée'), '3|0:03|3|–|2|1|1', 'mêlées à nous');
   await page.locator('#stPct').click();
-  ok(await row('Mêlée') === '3|0:03|100 %|–|67 %|33 %|33 %'.replace(/\s/g, ' '), `pourcentages ${await row('Mêlée')}`);
+  await shows(() => row('Mêlée'), '3|0:03|100 %|–|67 %|33 %|33 %'.replace(/\s/g, ' '), 'pourcentages');
   const n = (await o.project()).instances.length;
   await page.keyboard.press('Delete');
   await page.keyboard.press('m');

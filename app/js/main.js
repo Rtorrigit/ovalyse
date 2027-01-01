@@ -98,6 +98,7 @@ window.api.onMenu(runCmd);
 window.api.onProgress((p) => window.__progress?.(p));
 
 const mac = window.api.platform === 'darwin';
+document.body.classList.toggle('mac', mac);
 const ctrl = mac ? 'Cmd' : 'Ctrl';
 function help() {
   const rows = [['Espace', 'Lecture / pause'], ['← →', 'Reculer / avancer de 5 s'], ['Maj + ← →', 'Image précédente / suivante'], ['↑ ↓', 'Vitesse de lecture'], ['Lettres des boutons', 'Coder une action ou poser un label'], ['I / O', 'Début / fin de l’action ou du clip à la position de lecture'], [mac ? 'Effacer (⌫)' : 'Suppr', 'Supprimer la sélection'], [`${ctrl} + D`, 'Dupliquer'], [`${ctrl} + A`, 'Sélectionner toutes les actions'], [`${ctrl} + molette`, 'Zoomer la timeline'], [mac ? 'fn + ↑ ↓' : 'Page ↑ / ↓', 'Clip précédent / suivant'], [mac ? 'Option + ↑ ↓' : 'Alt + ↑ ↓', 'Déplacer le clip dans la playlist'], [mac ? 'Ctrl + Cmd + F' : 'F11', 'Plein écran']];

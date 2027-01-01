@@ -33,7 +33,7 @@ async function launch(name, { keep = false, args = [] } = {}) {
   fs.mkdirSync(data, { recursive: true });
   const exe = process.env.OVALYSE_EXE;
   const app = await _electron.launch({ ...(exe ? { executablePath: exe, args } : { args: [ROOT, ...args] }), env: { ...process.env, OVALYSE_USERDATA: data } });
-  const page = await app.firstWindow();
+  let page = await app.firstWindow();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -52,6 +52,8 @@ async function launch(name, { keep = false, args = [] } = {}) {
     video: async (f) => { await o.dialogs(f, null); await o.menu('importVideo'); await page.waitForFunction(() => window.__ovalyse.P.ready); },
     btn: (n) => page.locator('.cb', { hasText: new RegExp(`^${n}`) }).first(),
     shot: (n) => page.screenshot({ path: path.join(DIR, `${n}.png`) }),
+    /** Mac : la fenêtre a été fermée puis rouverte. */
+    adopt: async (p) => { page = o.page = p; await page.waitForFunction(() => window.__ovalyse); },
     quit: async () => { await app.evaluate(({ app: a }) => a.exit(0)).catch(() => {}); },
   };
   return o;
@@ -60,11 +62,18 @@ async function suite(name, fn) {
   const t0 = Date.now();
   let n = 0;
   const ok = (c, msg) => { assert.ok(c, msg); n++; };
+  /** L'écran se redessine juste après le clic : on attend la valeur voulue, 3 s au plus. */
+  const shows = async (get, want, msg) => {
+    const end = Date.now() + 3000;
+    let v = await get();
+    while (v !== want && Date.now() < end) { await new Promise((r) => setTimeout(r, 30)); v = await get(); }
+    ok(v === want, `${msg} : ${v} au lieu de ${want}`);
+  };
   const near = (a, b, tol, msg) => ok(Math.abs(a - b) <= tol, `${msg} : ${a} au lieu de ${b}`);
   const open = [];
   const start = async (...a) => { const o = await launch(...a); open.push(o); return o; };
   try {
-    await fn({ start, ok, near });
+    await fn({ start, ok, near, shows });
     for (const o of open) assert.deepEqual(o.errors, [], 'erreurs dans la console');
     console.log(`OK ${name} : ${n} vérifications, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   } catch (e) {

@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { suite, match, DIR } = require('./lib');
 
-suite('codage', async ({ start, ok, near }) => {
+suite('codage', async ({ start, ok, near, shows }) => {
   const o = await start('codage');
   const { page } = o;
   await o.shot('01-accueil');
@@ -30,7 +30,7 @@ suite('codage', async ({ start, ok, near }) => {
   await page.keyboard.press('Space');
   await page.waitForFunction(() => window.__ovalyse.video.currentTime > 30.2);
   await o.btn('Possession Nous').click();
-  ok(await page.locator('.cb.running').count() === 1, 'bouton en cours');
+  await shows(() => page.locator('.cb.running').count(), 1, 'bouton en cours');
   await page.waitForTimeout(1200);
   await o.btn('Possession Adv.').click();
   p = await o.project();
@@ -40,7 +40,8 @@ suite('codage', async ({ start, ok, near }) => {
   await o.btn('Possession Adv.').click();
   await page.keyboard.press('Space');
   p = await o.project();
-  ok(p.instances.length === 3 && await page.locator('.cb.running').count() === 0, 'arrêt au second clic');
+  ok(p.instances.length === 3, 'arrêt au second clic');
+  await shows(() => page.locator('.cb.running').count(), 0, 'plus de bouton en cours');
 
   // Raccourci clavier
   await o.seek(45);
@@ -88,7 +89,7 @@ suite('codage', async ({ start, ok, near }) => {
 
   // Zoom et cadre de sélection
   await page.locator('#zoom').fill('60');
-  ok(await o.st(() => document.querySelector('.tl-in').offsetWidth > document.querySelector('.tl').clientWidth * 1.5), 'zoom');
+  await shows(() => o.st(() => document.querySelector('.tl-in').offsetWidth > document.querySelector('.tl').clientWidth * 1.5), true, 'zoom');
   await page.getByText('Tout voir').click();
   const tl = await page.locator('#tl').boundingBox();
   await page.mouse.move(tl.x + tl.width - 20, tl.y + 24);
@@ -134,7 +135,7 @@ suite('codage', async ({ start, ok, near }) => {
   // Liste, filtres, note, envoi vers une playlist
   await page.getByRole('tab', { name: /^Actions/ }).click();
   await page.locator('#f_code').selectOption('Plaquage');
-  ok(await page.locator('.act').count() === 1, 'filtre par code');
+  await shows(() => page.locator('.act').count(), 1, 'filtre par code');
   await page.locator('.act').click();
   await page.locator('.detail textarea').fill('Bon placement');
   await page.locator('.detail .chips button', { hasText: 'Adversaire' }).click();

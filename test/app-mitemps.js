@@ -22,7 +22,7 @@ function psnr(a, ta, b, tb) {
   return m[1] === 'inf' ? 99 : +m[1];
 }
 
-suite('mi-temps', async ({ start, ok, near }) => {
+suite('mi-temps', async ({ start, ok, near, shows }) => {
   const o = await start('mitemps');
   const { page } = o;
   const out = path.join(DIR, "match complet d'essai.mp4");
@@ -52,7 +52,7 @@ suite('mi-temps', async ({ start, ok, near }) => {
   // Coder dans la 2e mi-temps, puis ajouter un fichier d'un autre format
   await o.seek(40);
   await o.btn('Touche').click();
-  ok(await page.locator('.tick.part').count() === 2 && await page.locator('.tl-part').count() === 1, 'mi-temps visibles sur la timeline');
+  await shows(async () => `${await page.locator('.tick.part').count()} ${await page.locator('.tl-part').count()}`, '2 1', 'mi-temps visibles sur la timeline');
   await o.shot('11-mitemps');
   const out2 = path.join(DIR, 'avec prolongation.mp4');
   fs.rmSync(out2, { force: true });

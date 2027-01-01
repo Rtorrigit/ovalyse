@@ -7,7 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: mac, cancel-in-progress: true }
 jobs:
   mac:
     strategy:

@@ -88,6 +88,7 @@ body[data-mode=code] #drawbar { display: none; }
 .cw { flex: 1; min-height: 0; overflow: hidden auto; position: relative; margin: 0 6px; }
 .cw-in { position: relative; transform-origin: 0 0; }
 .cb { position: absolute; border-radius: 5px; padding: 2px 5px; font-weight: 600; line-height: 1.15; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; white-space: normal; overflow: hidden; touch-action: none; border: 0; }
+.mac .cb { font-size: 12px; } /* la police du Mac est plus large */
 .cb:hover:not(:disabled) { filter: brightness(1.12); }
 .cb:active { filter: brightness(.85); }
 .cb small { font-weight: 400; opacity: .82; font-size: 10px; }
