@@ -1,0 +1,113 @@
++ sw_vers
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
++ uname -m
+x86_64
++ defaults write -g AppleLanguages -array fr-FR
++ defaults write -g AppleLocale fr_FR
++ sudo defaults write /Library/Preferences/.GlobalPreferences AppleLanguages -array fr-FR
++ killall cfprefsd Finder Dock SystemUIServer ControlCenter NotificationCenter CoreServicesUIAgent
++ sudo spctl --global-enable
++ spctl --status
+assessments enabled
++ sleep 6
++ D=/Users/runner/Downloads/Ovalyse-Mac-Intel.dmg
++ curl -fL --retry 3 -o /Users/runner/Downloads/Ovalyse-Mac-Intel.dmg https://github.com/Rtorrigit/ovalyse/releases/latest/download/Ovalyse-Mac-Intel.dmg
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0 34 145.9M  34 49.96M   0      0 32.97M      0   00:04   00:01   00:03 50.00M100 145.9M 100 145.9M   0      0 66.08M      0   00:02   00:02         50.00M100 145.9M 100 145.9M   0      0 66.07M      0   00:02   00:02         50.00M100 145.9M 100 145.9M   0      0 66.07M      0   00:02   00:02         50.00M
++ ls -l /Users/runner/Downloads/Ovalyse-Mac-Intel.dmg
+-rw-r--r--  1 runner  staff  153087423 Jan  1 19:24 /Users/runner/Downloads/Ovalyse-Mac-Intel.dmg
++ shasum -a 256 /Users/runner/Downloads/Ovalyse-Mac-Intel.dmg
+5608f9cf74e6d29b66dcef4a349dbe908dda3b22464bfc020791310392ec0117  /Users/runner/Downloads/Ovalyse-Mac-Intel.dmg
++++ date +%s
+++ printf %x 1798831467
+++ uuidgen
++ xattr -w com.apple.quarantine '0083;6b37fd6b;Safari;E33DDB65-9EDD-4380-9132-5BA8BFF6BB24' /Users/runner/Downloads/Ovalyse-Mac-Intel.dmg
++ open /Users/runner/Downloads/Ovalyse-Mac-Intel.dmg
++ sleep 12
++ screencapture -x 1-image-disque.png
+++ ls -d '/Volumes/Ovalyse 1.1.0'
+++ head -1
++ V='/Volumes/Ovalyse 1.1.0'
++ ls -la '/Volumes/Ovalyse 1.1.0'
+total 424
+drwxr-xr-x@ 7 runner  staff     306 Jan  1 18:55 .
+drwxr-xr-x  4 root    wheel     128 Jan  1 19:24 ..
+-rw-r--r--  1 runner  staff   37298 Jan  1 18:55 .background.tiff
+-rw-r--r--  1 runner  staff   16388 Jan  1 18:55 .DS_Store
+-rw-r--r--  1 runner  staff  147557 Jan  1 18:55 .VolumeIcon.icns
+lrwxr-xr-x  1 runner  staff      13 Jan  1 18:55 Applications -> /Applications
+drwxr-xr-x  3 runner  staff     102 Jan  1 18:53 Ovalyse.app
++ cp -R '/Volumes/Ovalyse 1.1.0/Ovalyse.app' /Applications/
++++ date +%s
+++ printf %x 1798831485
+++ uuidgen
++ xattr -r -w com.apple.quarantine '0183;6b37fd7d;Safari;6F9A6234-E2CF-4803-A859-6FFB74DD93AF' /Applications/Ovalyse.app
++ spctl --assess --type execute --verbose=4 /Applications/Ovalyse.app
+/Applications/Ovalyse.app: rejected
++ sleep 3
++ osascript -e 'tell application "Finder" to close every window'
+
+++ id -u
++ U=gui/501
++ launchctl setenv LANG fr_FR.UTF-8
++ launchctl kickstart -k gui/501/com.apple.coreservices.uiagent
++ sleep 3
++ sleep 45
++ open /Applications/Ovalyse.app
++ screencapture -x 2-blocage.png
++ ui CoreServicesUIAgent 'get {name, description} of every button of window 1'
++ osascript -e 'tell application "System Events" to tell process "CoreServicesUIAgent" to get {name, description} of every button of window 1'
+missing value, Placer dans la corbeille, Terminé, Aide, bouton, bouton
++ ui CoreServicesUIAgent 'get value of every static text of window 1'
++ osascript -e 'tell application "System Events" to tell process "CoreServicesUIAgent" to get value of every static text of window 1'
+Élément « Ovalyse » non ouvert, Apple n’a pas pu confirmer que « Ovalyse » ne contenait pas de logiciel malveillant susceptible d’endommager votre Mac ou de porter atteinte à votre vie privée.
++ ui CoreServicesUIAgent 'click button "Terminé" of window 1'
++ osascript -e 'tell application "System Events" to tell process "CoreServicesUIAgent" to click button "Terminé" of window 1'
+button Terminé of window 1 of application process CoreServicesUIAgent
++ sleep 3
+_LSOpenURLsWithCompletionHandler() failed with error -128.
++ screencapture -x 2b-apres.png
++ open 'x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security'
++ sleep 15
++ screencapture -x 3-reglages.png
++ osascript -l JavaScript -e 'const p = Application("System Events").processes.byName("System Settings"); const w = p.windows[0]; const all = w.entireContents(); const b = all.filter((e) => { try { return e.role() === "AXButton" && /quand même|anyway/i.test(e.name() || e.title() || e.description()); } catch (x) { return false; } }); b.length ? (b[0].click(), "clic sur " + b[0].name()) : "introuvable : " + all.map((e) => { try { return e.role() === "AXButton" ? [e.name(), e.title(), e.description()].join("/") : e.role() === "AXStaticText" ? e.value() : ""; } catch (x) { return ""; } }).filter(Boolean).join(" | ")'
+introuvable : //Rechercher | Se connecter, avec votre compte Apple | 1 | Wi‑Fi | Bluetooth | Réseau | Énergie | Général | Accessibilité | Apparence | Centre de contrôle | Bureau et Dock | Moniteurs | Économiseur d’écran | Siri | Spotlight | Fond d’écran | Notifications | Son | Concentration | Temps d’écran | Écran verrouillé | Confidentialité et sécurité | Mot de passe de session | Utilisateurs et groupes | Comptes Internet | Game Center | iCloud | Cartes et Apple Pay | Clavier | Souris | Imprimantes et scanners | //Flèche d’augmentation | //Flèche de diminution | //Bouton d’augmentation de page | //Bouton de diminution de page | Confidentialité | Contrôlez les apps qui peuvent accéder à vos données, à votre position, à la caméra ainsi qu’au micro, et gérez les protections de sécurité. En savoir plus… | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | //bouton | Autoriser les applications depuis | « Ovalyse » a été bloqué pour protéger votre Mac. | « Ovalyse » a été bloqué pour protéger votre Mac.//bouton | Apple n’a pas pu confirmer que « Ovalyse » ne contenait pas de logiciels malveillants susceptibles d’endommager votre Mac ou de porter atteinte à votre vie privée. | //bouton | //bouton | //bouton | //Aide | //Flèche d’augmentation | //Flèche de diminution | //Bouton d’augmentation de page | //Bouton de diminution de page | //Bouton de fermeture | //Bouton de réduction ou d’agrandissement | //bouton de minimisation | Confidentialité et sécurité
++ sleep 5
++ screencapture -x 3b-confirmation.png
++ ui CoreServicesUIAgent 'get name of every button of window 1'
++ osascript -e 'tell application "System Events" to tell process "CoreServicesUIAgent" to get name of every button of window 1'
+78:82: execution error: Erreur dans System Events : Il est impossible d’obtenir window 1 of process "CoreServicesUIAgent". Index non valable. (-1719)
++ ui CoreServicesUIAgent 'get value of every static text of window 1'
++ osascript -e 'tell application "System Events" to tell process "CoreServicesUIAgent" to get value of every static text of window 1'
+78:83: execution error: Erreur dans System Events : Il est impossible d’obtenir window 1 of process "CoreServicesUIAgent". Index non valable. (-1719)
++ launchctl kickstart -k gui/501/com.apple.coreservices.uiagent
++ killall 'System Settings'
++ sleep 1
++ osascript -e 'tell application "System Events" to tell process "Finder" to click menu item 1 of menu 1 of menu bar item 1 of menu bar 1'
+menu item À propos de ce Mac of menu Apple of menu bar item Apple of menu bar 1 of application process Finder
++ sleep 6
++ screencapture -x 4-a-propos.png
++ killall 'About This Mac' 'System Information'
+No matching processes belonging to you were found
++ killall Ovalyse
+No matching processes belonging to you were found
++ sleep 2
++ xattr -dr com.apple.quarantine /Applications/Ovalyse.app
++ open /Applications/Ovalyse.app
++ sleep 15
++ screencapture -x 5-ouverte.png
++ pgrep -lf Ovalyse.app/Contents/MacOS
++ head -3
+5405 /Applications/Ovalyse.app/Contents/MacOS/Ovalyse
++ osascript -e 'quit app "Ovalyse"'
++ sleep 3
++ killall Ovalyse
+No matching processes belonging to you were found
++ hdiutil detach '/Volumes/Ovalyse 1.1.0'
+"disk2" ejected.
++ exit 0

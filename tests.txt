@@ -1,0 +1,10 @@
+saut le plus lent : 122 ms
+export de 170 s de clips en 38.0 s
+OK long : 7 vérifications, 67.8 s
+OK playlist : 21 vérifications, 33.0 s
+OK stats : 14 vérifications, 15.7 s
+assemblage : 1189 ms
+OK mi-temps : 15 vérifications, 40.3 s
+OK projet : 8 vérifications, 17.3 s
+affichage de 1000 actions : 0 ms
+OK codage : 30 vérifications, 9.5 s

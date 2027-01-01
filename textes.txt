@@ -1,0 +1,184 @@
++ for P in /System/Library/CoreServices/CoreServicesUIAgent.app /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex
++ find /System/Library/CoreServices/CoreServicesUIAgent.app -name '*.loctable'
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChangeDefaultHandler.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChangeDefaultHandler.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChangeDefaultHandler.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/GatekeeperProgress.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/GatekeeperProgress.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/GatekeeperProgress.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/MainMenu.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/MainMenu.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/MainMenu.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/Localized.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/Localized.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/Localized.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/FirstLaunch.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/FirstLaunch.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/FirstLaunch.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/Quarantine.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/Quarantine.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/Quarantine.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
+	<key>Q_BUTTON_DONE</key>
+	<string>Terminé</string>
+--
+	<key>Q_BUTTON_MOVE_TO_TRASH</key>
+	<string>Placer dans la corbeille</string>
+--
+	<key>Q_DETAIL_CASPIAN_CANNOT_VERIFY_MALWARE</key>
+	<string>macOS ne peut pas vérifier que cette app ne contient aucun logiciel malveillant.</string>
+	<key>Q_DETAIL_CASPIAN_INSTRUCTED_MALWARE</key>
+	<string>En ouvrant cette app, vous passez outre les réglages de sécurité du système, ce qui peut exposer votre ordinateur et vos données personnelles à des logiciels malveillants susceptibles d’endommager votre Mac ou de porter atteinte à votre vie privée.</string>
+--
+	<key>Q_DETAIL_MALWARE_COLLECTION_INFO</key>
+	<string>Vous pouvez aider à protéger d’autres personnes contre des attaques similaires en envoyant anonymement une copie du logiciel malveillant à Apple. Cette opération se déroulera en arrière-plan et vous pourrez continuer à utiliser votre Mac normalement.</string>
+	<key>Q_DETAIL_MALWARE_NAME</key>
+	<string>Le logiciel malveillant « %@ » y est contenu.</string>
+	<key>Q_DETAIL_MALWARE_REJECTION</key>
+	<string>L’app « %@ » n’a pas été ouverte car elle contient un logiciel malveillant. Votre Mac n’a pas été endommagé.</string>
+	<key>Q_DETAIL_MALWARE_REMOVE_ERROR</key>
+	<string>Veuillez placer cet élément dans la corbeille manuellement.</string>
+--
+	<key>Q_HEADLINE_MALWARE_EJECT_DMG_ERROR</key>
+	<string>Impossible d’éjecter l’image disque contenant « %@ ».</string>
+	<key>Q_HEADLINE_MALWARE_EJECT_GENERIC_ERROR</key>
+	<string>Impossible d’éjecter le disque contenant « %@ ».</string>
+	<key>Q_HEADLINE_MALWARE_MOVE_ERROR</key>
+	<string>« %@ » n’a pas pu être placé dans la corbeille.</string>
+--
+	<key>Q_HELP_ANCHOR_MALWARE</key>
+	<string>mh27449</string>
+--
+	<key>Q_HELP_ANCHOR_PROTECT_FROM_MALWARE</key>
+	<string>mh40596</string>
+--
+	<key>Q_REPORT_MALWARE</key>
+	<string>Signaler un logiciel malveillant à Apple afin de protéger d’autres utilisateurs.</string>
+--
+	<key>Q_SUGGEST_SHOULD_TRASH</key>
+	<string>Vous devriez placer cet élément dans la Corbeille.</string>
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/QuarantineHeadlines.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/QuarantineHeadlines.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/QuarantineHeadlines.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
+	<key>Q_HEADLINE_MALWARE</key>
+	<string>Logiciel malveillant bloqué et placé dans la corbeille</string>
+	<key>Q_HEADLINE_MALWARE_BLOCKED_ONLY</key>
+	<string>Logiciel malveillant bloqué</string>
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/CodeEvaluation.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/CodeEvaluation.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/CodeEvaluation.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
+	<key>OPEN_ANYWAY_BUTTON</key>
+	<string>Ouvrir quand même</string>
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/OAH.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/OAH.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/OAH.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChooseAppHandlerAccessoryView.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChooseAppHandlerAccessoryView.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChooseAppHandlerAccessoryView.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/QuarantineDetails.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/QuarantineDetails.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/QuarantineDetails.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/LaunchErrors.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/LaunchErrors.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/LaunchErrors.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/GatekeeperProgressStrings.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/GatekeeperProgressStrings.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/GatekeeperProgressStrings.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChooseAppHandler.loctable'
+== /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChooseAppHandler.loctable
++ plutil -extract fr xml1 -o - /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/Resources/ChooseAppHandler.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ for P in /System/Library/CoreServices/CoreServicesUIAgent.app /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex
++ find /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex -name '*.loctable'
++ read -r L
++ echo '== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/FDERecovery.loctable'
+== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/FDERecovery.loctable
++ plutil -extract fr xml1 -o - /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/FDERecovery.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/FDEUserRow.loctable'
+== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/FDEUserRow.loctable
++ plutil -extract fr xml1 -o - /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/FDEUserRow.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/SetPassword.loctable'
+== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/SetPassword.loctable
++ plutil -extract fr xml1 -o - /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/SetPassword.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/Localizable.loctable'
+== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/Localizable.loctable
++ plutil -extract fr xml1 -o - /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/Localizable.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
+	<key>Allowing apps from anywhere will make your Mac less secure because this increases the risk of malware from unknown developers. You can keep your Mac more secure by only allowing apps from developers you trust.</key>
+	<string>Autoriser les apps provenant de n’importe quelle source réduit la sécurité de votre Mac car cela augmente le risque d’exécution de logiciels malveillants créés par des équipes de développement inconnues. Pour préserver la sécurité de votre Mac, vous pouvez autoriser uniquement les apps provenant d’équipes de développement de confiance.</string>
+--
+	<key>Apple could not verify “%@” is free of malware that may harm your Mac or compromise your privacy.</key>
+	<string>Apple n’a pas pu confirmer que « %@ » ne contenait pas de logiciels malveillants susceptibles d’endommager votre Mac ou de porter atteinte à votre vie privée.</string>
+--
+	<key>DONE</key>
+	<string>Terminé</string>
+--
+	<key>Done</key>
+	<string>Terminé</string>
+--
+	<key>Open Anyway</key>
+	<string>Ouvrir quand même</string>
++ read -r L
++ echo '== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/InfoPlist.loctable'
+== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/InfoPlist.loctable
++ plutil -extract fr xml1 -o - /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/InfoPlist.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
++ echo '== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/SecurityPref.loctable'
+== /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/SecurityPref.loctable
++ plutil -extract fr xml1 -o - /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/SecurityPref.loctable
++ grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<'
++ head -60
++ read -r L
