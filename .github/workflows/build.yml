@@ -61,9 +61,11 @@ jobs:
         run: |
           set -o pipefail
           node test/e2e.js 2>&1 | tee resultats/3-tests.txt
+      # Une version déjà en ligne n'est remplacée que sur demande : le lien est coupé pendant l'échange.
       - name: Publier
         run: |
           V="v$(node -p 'require("./package.json").version')"
+          if gh release view "$V" >/dev/null 2>&1 && [ "$GITHUB_EVENT_NAME" = push ]; then exit 0; fi
           gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "Ovalyse ${V#v}" --notes-file .github/telechargement.md --target "$GITHUB_SHA"
           gh release upload "$V" sortie/*.dmg --clobber
       - name: Garder les résultats et les captures d'écran

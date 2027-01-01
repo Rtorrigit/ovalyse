@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Installer et utiliser Ovalyse sur Mac</title>
+<style>
+  @page { size: A4; margin: 17mm 17mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font: 11.5pt/1.5 "Segoe UI", system-ui, sans-serif; color: #1d2124; margin: 0; }
+  h1 { font-size: 27pt; line-height: 1.15; margin: 0 0 6pt; letter-spacing: -.3pt; }
+  h2 { font-size: 17pt; line-height: 1.25; margin: 0 0 7pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 13pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  .intro { font-size: 13pt; color: #454d52; margin-bottom: 14pt; }
+  .page { break-before: page; }
+  section { margin-top: 20pt; }
+  .page { margin-top: 0; }
+  ol, ul { margin: 0 0 8pt; padding-left: 19pt; }
+  li { margin-bottom: 4pt; }
+  li::marker { font-weight: 700; color: #8a5a00; }
+  ul li::marker { font-weight: 400; }
+  a { color: #0b5cad; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 8pt 0; }
+  .dl { display: block; border: 1.5pt solid #d99a1c; background: #fff7e6; border-radius: 6pt; padding: 10pt 12pt; color: #1d2124; text-decoration: none; }
+  .dl b { display: block; font-size: 13pt; }
+  .dl u { color: #0b5cad; }
+  .note { background: #f1f3f4; border-radius: 6pt; padding: 8pt 11pt; margin: 9pt 0; break-inside: avoid; }
+  .warn { background: #fdecea; }
+  .note p:last-child { margin: 0; }
+  figure { margin: 9pt 0 11pt; break-inside: avoid; }
+  figure img { display: block; max-width: 100%; border: .75pt solid #c4cacd; border-radius: 5pt; }
+  figcaption { font-size: 9.5pt; color: #5a6368; margin-top: 3pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; }
+  td, th { text-align: left; vertical-align: top; padding: 3.5pt 8pt 3.5pt 0; border-bottom: .75pt solid #d5dadc; }
+  tr { break-inside: avoid; }
+  th { font-size: 10pt; color: #5a6368; }
+  td:first-child { font-weight: 600; width: 38%; }
+  .keys td:first-child { width: 34%; white-space: nowrap; }
+  .url { font: 9.5pt Consolas, monospace; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<h1>Installer et utiliser Ovalyse sur Mac</h1>
+<p class="intro">Ovalyse sert à analyser un match de rugby en vidéo : repérer les actions, monter des playlists, dessiner sur l’image et sortir des statistiques. Suivez les étapes dans l’ordre. Comptez une dizaine de minutes, plus le temps du téléchargement.</p>
+
+<div class="note">
+  <p><b>Ce qu’il vous faut</b></p>
+  <ul style="margin:0">
+    <li>Un Mac avec <b>macOS 13 (Ventura) ou plus récent</b> (l’étape 1 montre où le voir).</li>
+    <li>Environ <b>1 Go d’espace libre</b>, en plus de vos vidéos.</li>
+    <li>Le mot de passe de votre Mac, celui que vous tapez à l’ouverture de session.</li>
+    <li>Une connexion Internet, seulement pour le téléchargement. Vous n’avez aucun compte à créer.</li>
+  </ul>
+</div>
+
+<section>
+<h2>Étape 1. Regarder quel Mac vous avez</h2>
+<ol>
+  <li>Cliquez sur la <b>pomme</b>, tout en haut à gauche de l’écran.</li>
+  <li>Cliquez sur <b>À propos de ce Mac</b>.</li>
+  <li>Notez ce qui est écrit à la ligne <b>Puce</b> ou <b>Processeur</b>, et le numéro de <b>macOS</b>.</li>
+</ol>
+<table>
+  <tr><th>Ce que vous lisez</th><th>Le fichier qu’il vous faut</th></tr>
+  <tr><td>Puce : Apple M1, M2, M3, M4…</td><td>Version <b>Apple Silicon</b></td></tr>
+  <tr><td>Processeur : Intel…</td><td>Version <b>Intel</b></td></tr>
+</table>
+<p>Si votre macOS est plus ancien que la version 13 (Ventura), Ovalyse ne s’ouvrira pas. Allez dans <b>Réglages Système</b> (ou <b>Préférences Système</b>), <b>Général</b>, <b>Mise à jour de logiciels</b>, pour voir si une version plus récente est proposée.</p>
+</section>
+
+<section class="page">
+<h2>Étape 2. Télécharger Ovalyse</h2>
+<p>Cliquez sur le bouton qui correspond à votre Mac :</p>
+<div class="btns">
+  <a class="dl" href="https://github.com/Rtorrigit/ovalyse/releases/latest/download/Ovalyse-Mac-Apple-Silicon.dmg"><b>Puce Apple (M1, M2, M3…)</b><u>Télécharger la version Apple Silicon</u><br>140 Mo</a>
+  <a class="dl" href="https://github.com/Rtorrigit/ovalyse/releases/latest/download/Ovalyse-Mac-Intel.dmg"><b>Processeur Intel</b><u>Télécharger la version Intel</u><br>153 Mo</a>
+</div>
+<p>Si les boutons ne réagissent pas, ouvrez cette page dans Safari, puis cliquez sur le fichier voulu dans la liste <b>Assets</b> :<br><a class="url" href="https://github.com/Rtorrigit/ovalyse/releases/latest">https://github.com/Rtorrigit/ovalyse/releases/latest</a></p>
+<ul>
+  <li>Si Safari demande s’il faut autoriser les téléchargements depuis github.com, cliquez sur <b>Autoriser</b>.</li>
+  <li>Le fichier arrive dans votre dossier <b>Téléchargements</b>. Attendez la fin avant de continuer.</li>
+</ul>
+</section>
+
+<section>
+<h2>Étape 3. Installer</h2>
+<ol>
+  <li>Ouvrez le <b>Finder</b> (le visage bleu et blanc, en bas à gauche), puis <b>Téléchargements</b>.</li>
+  <li>Double-cliquez sur le fichier <b>Ovalyse-Mac-…dmg</b>. Une fenêtre s’ouvre avec l’icône d’Ovalyse et le dossier Applications.</li>
+  <li>Faites glisser l’icône <b>Ovalyse</b> sur le dossier <b>Applications</b>. Attendez la fin de la copie.</li>
+  <li>Fermez cette fenêtre. Dans la colonne de gauche du Finder, cliquez sur la flèche d’éjection à côté d’Ovalyse.</li>
+</ol>
+<figure><img src="1-image-disque.png" alt="Fenêtre avec l’icône Ovalyse, une flèche et le dossier Applications" style="width:9.5cm"><figcaption>Faites glisser l’icône de gauche sur le dossier de droite.</figcaption></figure>
+</section>
+
+<section class="page">
+<h2>Étape 4. Ouvrir Ovalyse la première fois</h2>
+<p>Votre Mac va d’abord bloquer Ovalyse. <b>C’est normal</b> : le logiciel n’est pas enregistré auprès d’Apple, ce qui demande un abonnement payant. Il faut l’autoriser une seule fois.</p>
+<h3>A. Essayer de l’ouvrir</h3>
+<ol>
+  <li>Dans le Finder, ouvrez <b>Applications</b> et double-cliquez sur <b>Ovalyse</b>.</li>
+  <li>Le Mac vérifie le logiciel. Cela peut durer une minute : attendez.</li>
+  <li>Le message <b>Élément « Ovalyse » non ouvert</b> apparaît. Cliquez sur <b>Terminé</b> (sur un macOS plus ancien, le bouton peut s’appeler <b>Annuler</b> ou <b>OK</b>).</li>
+</ol>
+<div class="note warn"><p>Ne cliquez pas sur <b>Placer dans la corbeille</b> : cela supprimerait Ovalyse, et il faudrait refaire l’étape 3.</p></div>
+<figure><img src="2-blocage.png" alt="Message Élément Ovalyse non ouvert, bouton Terminé entouré" style="width:6.2cm"><figcaption>Cliquez sur Terminé, le bouton entouré.</figcaption></figure>
+<h3 style="break-before:page;margin-top:0">B. L’autoriser</h3>
+<ol>
+  <li>Cliquez sur la <b>pomme</b> en haut à gauche, puis sur <b>Réglages Système</b>.</li>
+  <li>Dans la colonne de gauche, cliquez sur <b>Confidentialité et sécurité</b>.</li>
+  <li>Descendez tout en bas, jusqu’à la partie <b>Sécurité</b>. Vous y lisez <b>« Ovalyse » a été bloqué pour protéger votre Mac</b>.</li>
+  <li>Cliquez sur <b>Ouvrir quand même</b>.</li>
+  <li>Dans le message qui s’affiche, cliquez encore sur <b>Ouvrir quand même</b> (ou <b>Ouvrir</b>), puis tapez le mot de passe de votre Mac ou posez votre doigt sur Touch ID.</li>
+</ol>
+<figure><img src="3-reglages.png" alt="Réglages Système, page Confidentialité et sécurité, bouton Ouvrir quand même entouré" style="width:12.5cm"><figcaption>Le bouton entouré se trouve en bas de la page, dans la partie Sécurité.</figcaption></figure>
+<p>Ovalyse s’ouvre. Les fois suivantes, un double-clic suffira.</p>
+<div class="note"><p><b>Vous ne voyez pas « Ouvrir quand même » ?</b> Le bouton n’apparaît qu’après un essai d’ouverture, et pendant une heure environ. Refaites la partie A, puis revenez aussitôt dans les réglages.</p></div>
+<p>Pour garder Ovalyse dans la barre du bas : pendant qu’il est ouvert, faites un clic droit sur son icône, puis <b>Options</b> et <b>Garder dans le Dock</b>.</p>
+</section>
+
+<section class="page">
+<h2>Étape 5. Analyser votre premier match</h2>
+<figure><img src="4-codage.png" alt="Écran de codage d’Ovalyse" style="width:13cm"><figcaption>L’écran de codage, ici avec une vidéo d’essai : la vidéo, les boutons à droite, les actions codées en bas.</figcaption></figure>
+<h3>Importer la vidéo</h3>
+<ol>
+  <li>Faites glisser la vidéo du match dans la fenêtre d’Ovalyse, ou cliquez sur <b>Importer une vidéo</b>.</li>
+  <li>Si le match est en deux fichiers, prenez les deux ensemble. Ovalyse vous demande l’ordre, puis crée une seule vidéo. Vos fichiers d’origine ne changent pas.</li>
+  <li>Si votre Mac demande l’accès à un dossier (Téléchargements, Bureau, disque externe), cliquez sur <b>Autoriser</b> ou <b>OK</b>.</li>
+</ol>
+<p>Si Ovalyse propose de créer une copie de la vidéo, acceptez : son format n’est pas lisible directement.</p>
+<h3>Repérer les actions</h3>
+<ol>
+  <li>Appuyez sur la barre d’<b>espace</b> pour lancer ou arrêter la vidéo.</li>
+  <li>Quand une action se produit, cliquez sur son bouton à droite (Mêlée, Touche, Essai…) ou tapez la lettre écrite dessus.</li>
+  <li>Les boutons marqués <b>début / fin</b>, comme la possession, se cliquent deux fois : une pour commencer, une pour arrêter.</li>
+  <li>Cliquez ensuite sur les labels (Nous, Gagné, Nos 22 m…) pour préciser l’action que vous venez de coder.</li>
+</ol>
+<p>L’action apparaît en bas, sur la ligne du temps. Tirez ses bords pour l’allonger ou la raccourcir.</p>
+<h3>Enregistrer</h3>
+<p>Cliquez sur <b>Enregistrer</b>, en haut à droite, et choisissez un dossier. Le plus simple est de ranger le projet <b>dans le même dossier que la vidéo</b>. Le projet ne contient pas la vidéo : gardez les deux.</p>
+</section>
+
+<section class="page">
+<h2>Étape 6. Playlists, dessins et statistiques</h2>
+<h3>Monter une playlist</h3>
+<ol>
+  <li>Sélectionnez des actions en bas de l’écran : clic pour une action, <b>Cmd + clic</b> pour en ajouter d’autres.</li>
+  <li>Cliquez sur <b>Ajouter à une playlist</b>, puis ouvrez l’onglet <b>Playlists</b>.</li>
+  <li>Faites glisser les clips pour changer leur ordre. Décochez ceux que vous ne voulez pas montrer. Vous pouvez aussi les allonger, les raccourcir ou les dupliquer.</li>
+</ol>
+<h3>Dessiner sur l’image</h3>
+<p>Dans l’onglet <b>Playlists</b>, mettez un clip en pause, choisissez un outil au-dessus de la vidéo (flèche, cercle, texte…) et dessinez. À la lecture, l’image s’arrête quelques secondes sur le dessin.</p>
+<h3>Créer la vidéo à montrer</h3>
+<p>Menu <b>Fichier</b>, puis <b>Exporter la playlist en vidéo</b>. Vous obtenez une vidéo MP4, dessins compris, lisible partout et sans Ovalyse.</p>
+<h3>Lire les statistiques</h3>
+<p>L’onglet <b>Statistiques</b> compte les actions et les labels. Cliquez sur un chiffre pour voir les clips qui correspondent.</p>
+<figure><img src="5-stats.png" alt="Écran des statistiques d’Ovalyse" style="width:13cm"><figcaption>L’écran des statistiques.</figcaption></figure>
+</section>
+
+<section class="page">
+<h2>Échanger un match avec quelqu’un d’autre</h2>
+<p>Ovalyse existe sur Mac et sur Windows, et les projets passent de l’un à l’autre. Envoyez <b>les deux fichiers</b> : la vidéo du match et le projet, dont le nom finit par <b>.ovalyse</b>. La personne qui les reçoit les met dans un même dossier, puis ouvre le projet avec <b>Fichier</b>, <b>Ouvrir un projet</b>.</p>
+
+<h2 style="margin-top:18pt">Raccourcis utiles</h2>
+<table class="keys">
+  <tr><td>Espace</td><td>Lecture ou pause</td></tr>
+  <tr><td>← et →</td><td>Reculer ou avancer de 5 secondes</td></tr>
+  <tr><td>Maj + ← ou →</td><td>Image précédente ou suivante</td></tr>
+  <tr><td>↑ et ↓</td><td>Changer la vitesse de lecture</td></tr>
+  <tr><td>I et O</td><td>Placer le début ou la fin de l’action sélectionnée</td></tr>
+  <tr><td>Effacer (⌫)</td><td>Supprimer la sélection</td></tr>
+  <tr><td>Cmd + Z</td><td>Annuler la dernière modification</td></tr>
+  <tr><td>Cmd + S</td><td>Enregistrer le projet</td></tr>
+  <tr><td>Ctrl + Cmd + F</td><td>Vidéo en plein écran</td></tr>
+</table>
+
+<h2 style="margin-top:18pt">En cas de problème</h2>
+<table>
+  <tr><td>Le Mac refuse d’ouvrir Ovalyse</td><td>Reprenez l’étape 4 depuis le début, partie A comprise.</td></tr>
+  <tr><td>Un message dit que l’application n’est pas compatible avec ce Mac</td><td>Votre macOS est trop ancien, ou vous avez pris le mauvais fichier. Reprenez l’étape 1.</td></tr>
+  <tr><td>Un message dit que l’application est endommagée</td><td>Le téléchargement a sans doute été coupé. Mettez Ovalyse et le fichier .dmg à la corbeille, puis reprenez l’étape 2.</td></tr>
+  <tr><td>« Ouvrir quand même » reste grisé ou absent</td><td>Sur un Mac de travail, l’administrateur peut interdire ces logiciels. Demandez-lui l’autorisation.</td></tr>
+  <tr><td>Ovalyse ne trouve plus la vidéo</td><td>Elle a été déplacée ou renommée. Cliquez sur <b>Localiser la vidéo</b> et choisissez-la.</td></tr>
+  <tr><td>Ovalyse s’est fermé tout seul</td><td>Rouvrez-le : le travail non enregistré est récupéré au démarrage.</td></tr>
+</table>
+<p>Si rien n’y fait, envoyez une photo du message à la personne qui vous a transmis ce guide, avec votre modèle de Mac et votre version de macOS.</p>
+
+<h3>Mettre à jour ou supprimer Ovalyse</h3>
+<p><b>Mettre à jour :</b> refaites les étapes 2 à 4 et choisissez <b>Remplacer</b>. Vos projets ne sont pas touchés. <b>Supprimer :</b> glissez Ovalyse du dossier Applications vers la corbeille.</p>
+</section>
+</body>
+</html>

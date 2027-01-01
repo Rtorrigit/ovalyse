@@ -9,21 +9,16 @@ Analyse vidéo de rugby après le match : codage, playlists, dessins, export. Wi
 
 L'application n'est pas signée. Windows peut afficher « Windows a protégé votre ordinateur » : cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
 
-## Générer la version Mac
+## Installer sur Mac
 
-L'application Mac doit être générée sur un Mac. Elle n'a pas encore été testée.
+macOS 13 ou plus récent. Téléchargement, sans compte : https://github.com/Rtorrigit/ovalyse/releases/latest
 
-**Sur un Mac.** Installez [Node.js](https://nodejs.org) (LTS), copiez ce dossier sans `node_modules` ni `dist`, ouvrez le Terminal dans le dossier et lancez :
+- `Ovalyse-Mac-Apple-Silicon.dmg` : puces M1, M2, M3…
+- `Ovalyse-Mac-Intel.dmg` : processeurs Intel.
 
-```
-bash generer-mac.command
-```
+L'application n'est pas signée par Apple : au premier lancement, macOS la bloque et il faut l'autoriser dans *Réglages Système* > *Confidentialité et sécurité* > *Ouvrir quand même*. Le guide à envoyer à l'utilisateur est `Guide Ovalyse pour Mac.pdf` (source : `guide/guide-mac.html`).
 
-Le script vérifie l'application puis place un `.dmg` dans `dist`, pour le processeur de ce Mac.
-
-**Sans Mac, avec GitHub.** Déposez ce dossier dans un dépôt GitHub (sans `node_modules` ni `dist`), puis : onglet *Actions* > *Générer les applications* > *Run workflow*. Les versions Apple Silicon et Intel sont à télécharger en bas de la page.
-
-Au premier lancement, macOS bloque une application non signée : *Réglages Système* > *Confidentialité et sécurité* > *Ouvrir quand même*. Pour une diffusion large, il faudra un compte développeur Apple.
+**Publier une nouvelle version Mac.** Changez `version` dans `package.json` et envoyez le code sur GitHub : un Mac en ligne fabrique les deux versions, teste la version Intel et les met en téléchargement si tout passe. Les liens du guide mènent toujours à la dernière version. Sur un Mac, `bash generer-mac.command` fabrique aussi l'application.
 
 ## Utilisation
 
