@@ -12,6 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { os: macos-15, file: Ovalyse-Mac-Apple-Silicon.dmg }
+          - { os: macos-26, file: Ovalyse-Mac-Apple-Silicon.dmg }
           - { os: macos-15-intel, file: Ovalyse-Mac-Intel.dmg }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
@@ -41,14 +43,28 @@ jobs:
           xattr -r -w com.apple.quarantine "0183;$(printf %x "$(date +%s)");Safari;$(uuidgen)" /Applications/Ovalyse.app
           spctl --assess --type execute --verbose=4 /Applications/Ovalyse.app
           osascript -e 'tell application "Finder" to close every window' & sleep 3
-          open /Applications/Ovalyse.app & sleep 14; screencapture -x 2-blocage.png
-          pgrep -lf Ovalyse.app || echo "application bien bloquée"
-          killall CoreServicesUIAgent
-          open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 14; screencapture -x 3-reglages.png
-          killall "System Settings"
-          open "/System/Library/CoreServices/Applications/About This Mac.app"
+          # Textes français exacts de macOS
+          for P in /System/Library/CoreServices/CoreServicesUIAgent.app /System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex; do
+            find "$P" -name '*.loctable' | while read -r L; do echo "== $L"; plutil -extract fr xml1 -o - "$L" 2>/dev/null | grep -iE -A1 'verify|malware|open anyway|not opened|OPEN_ANYWAY|quarantine|Trash|Done<' | head -60; done
+          done > textes.txt 2>&1
+          U=gui/$(id -u); launchctl setenv LANG fr_FR.UTF-8
+          launchctl kickstart -k $U/com.apple.coreservices.uiagent; sleep 3
+          ui() { osascript -e "tell application \"System Events\" to tell process \"$1\" to $2" 2>&1; }
+          open /Applications/Ovalyse.app & sleep 45; screencapture -x 2-blocage.png
+          ui CoreServicesUIAgent 'get {name, description} of every button of window 1'
+          ui CoreServicesUIAgent 'get value of every static text of window 1'
+          ui CoreServicesUIAgent 'click (first button of window 1 whose name is in {"Done", "Terminé", "OK"})'
+          sleep 3; screencapture -x 2b-apres.png
+          open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 15; screencapture -x 3-reglages.png
+          osascript -l JavaScript -e 'const p = Application("System Events").processes.byName("System Settings"); const w = p.windows[0]; const all = w.entireContents(); const b = all.filter((e) => { try { return e.role() === "AXButton" && /quand même|anyway/i.test(e.name() || e.title() || e.description()); } catch (x) { return false; } }); b.length ? (b[0].click(), "clic sur " + b[0].name()) : "bouton introuvable parmi " + all.length' 2>&1
+          sleep 5; screencapture -x 3b-confirmation.png
+          ui CoreServicesUIAgent 'get name of every button of window 1'
+          ui CoreServicesUIAgent 'get value of every static text of window 1'
+          launchctl kickstart -k $U/com.apple.coreservices.uiagent
+          killall "System Settings"; sleep 1
+          osascript -e 'tell application "System Events" to tell process "Finder" to click menu item 1 of menu 1 of menu bar item 1 of menu bar 1' 2>&1
           sleep 6; screencapture -x 4-a-propos.png
-          killall "About This Mac"
+          killall "About This Mac" "System Information"; killall Ovalyse; sleep 2
           # Une fois l'application autorisée, elle s'ouvre comme n'importe quelle autre
           xattr -dr com.apple.quarantine /Applications/Ovalyse.app
           open /Applications/Ovalyse.app; sleep 15; screencapture -x 5-ouverte.png
