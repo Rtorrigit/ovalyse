@@ -53,10 +53,10 @@ jobs:
           open /Applications/Ovalyse.app & sleep 45; screencapture -x 2-blocage.png
           ui CoreServicesUIAgent 'get {name, description} of every button of window 1'
           ui CoreServicesUIAgent 'get value of every static text of window 1'
-          ui CoreServicesUIAgent 'click (first button of window 1 whose name is in {"Done", "Terminé", "OK"})'
+          ui CoreServicesUIAgent 'click button "Terminé" of window 1'
           sleep 3; screencapture -x 2b-apres.png
           open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 15; screencapture -x 3-reglages.png
-          osascript -l JavaScript -e 'const p = Application("System Events").processes.byName("System Settings"); const w = p.windows[0]; const all = w.entireContents(); const b = all.filter((e) => { try { return e.role() === "AXButton" && /quand même|anyway/i.test(e.name() || e.title() || e.description()); } catch (x) { return false; } }); b.length ? (b[0].click(), "clic sur " + b[0].name()) : "bouton introuvable parmi " + all.length' 2>&1
+          osascript -l JavaScript -e 'const p = Application("System Events").processes.byName("System Settings"); const w = p.windows[0]; const all = w.entireContents(); const b = all.filter((e) => { try { return e.role() === "AXButton" && /quand même|anyway/i.test(e.name() || e.title() || e.description()); } catch (x) { return false; } }); b.length ? (b[0].click(), "clic sur " + b[0].name()) : "introuvable : " + all.map((e) => { try { return e.role() === "AXButton" ? [e.name(), e.title(), e.description()].join("/") : e.role() === "AXStaticText" ? e.value() : ""; } catch (x) { return ""; } }).filter(Boolean).join(" | ")' 2>&1
           sleep 5; screencapture -x 3b-confirmation.png
           ui CoreServicesUIAgent 'get name of every button of window 1'
           ui CoreServicesUIAgent 'get value of every static text of window 1'
