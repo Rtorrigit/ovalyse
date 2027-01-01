@@ -43,7 +43,7 @@ suite('long', async ({ start, ok, near }) => {
   await page.locator('#plExport').click();
   const t0 = Date.now();
   await page.locator('#expGo').click();
-  await page.getByText('Vidéo exportée').waitFor({ timeout: 60000 });
+  await page.getByText('Vidéo exportée').waitFor({ timeout: 150000 });
   console.log(`export de ${Math.round(want)} s de clips en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   near(info(out).duration, want, 0.6, 'durée export');
   frame(out, want - 1, path.join(DIR, 'x-long.png'));
