@@ -12,6 +12,7 @@ if (process.env.OVALYSE_USERDATA) app.setPath('userData', process.env.OVALYSE_US
 let win = null;
 let state = { dirty: false, title: 'Ovalyse' };
 let closing = false;
+let entering = false; // plein écran : animation d'entrée en cours
 let quitting = false; // Mac : fermer la fenêtre ne quitte pas l'application, Cmd+Q si
 let pendingFile = process.argv.slice(1).find((a) => a.endsWith('.ovalyse')) || null;
 
@@ -40,6 +41,15 @@ function createWindow() {
     e.preventDefault();
     send('close-request');
   });
+  // Mac : le passage en plein écran est animé ; une sortie demandée avant la fin laisserait l'image agrandie.
+  win.on('enter-html-full-screen', () => { entering = isMac; });
+  win.on('enter-full-screen', () => { entering = false; });
+  win.webContents.on('before-input-event', (e, i) => {
+    if (!entering || i.key !== 'Escape') return;
+    e.preventDefault();
+    if (i.type === 'keyDown' && !i.isAutoRepeat) send('fullscreen');
+  });
+  win.on('leave-full-screen', () => { entering = false; send('fullscreen-left'); });
   win.on('closed', () => { win = null; ff.cancel(); });
 }
 const send = (cmd) => win && win.webContents.send('menu', cmd);
@@ -180,6 +190,7 @@ handle('exportClips', async (spec) => {
   try { return await ff.exportClips(spec, progress); } finally { win && win.setProgressBar(-1); }
 });
 handle('cancelJob', () => ff.cancel());
+handle('fullscreenReady', async () => { for (let i = 0; i < 80 && entering; i++) await new Promise((r) => setTimeout(r, 50)); });
 handle('reveal', (f) => shell.showItemInFolder(f));
 handle('askSave', async () => (await dialog.showMessageBox(win, {
   type: 'warning', message: 'Enregistrer les modifications du projet ?', detail: 'Sans enregistrement, les dernières modifications seront perdues.',

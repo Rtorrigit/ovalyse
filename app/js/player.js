@@ -190,14 +190,12 @@ $('#vol').oninput = (e) => { video.volume = +e.target.value; };
 $('#seek').oninput = (e) => { const [a, b] = span(); if (P.hooks.stop) P.hooks.stop(); seek(a + (b - a) * (+e.target.value / 1000)); };
 $('#seek').onchange = (e) => e.target.blur();
 $('#cFull').onclick = () => fullscreen();
-// Mac : une demande de sortie pendant l'animation d'entrée est perdue, on attend donc qu'elle soit finie.
-let entered = 0;
-document.addEventListener('fullscreenchange', () => { entered = performance.now(); });
-export function fullscreen() {
+export async function fullscreen() {
   if (!document.fullscreenElement) { if (P.ready) $('#stage').requestFullscreen(); return; }
-  const wait = window.api.platform === 'darwin' ? entered + 1200 - performance.now() : 0;
-  setTimeout(() => { if (document.fullscreenElement) document.exitFullscreen(); }, Math.max(0, wait));
+  await sys('fullscreenReady');
+  leaveFullscreen();
 }
+export function leaveFullscreen() { if (document.fullscreenElement) document.exitFullscreen(); }
 
 const span = () => (P.hooks.span && P.hooks.span()) || [0, P.dur || 1];
 let wake;

@@ -1,6 +1,6 @@
 import { $, h, sys, toast, modal, alertBox, confirmBox, clamp, drag, closeMenu, menu } from './util.js';
 import { S, on, emit, render, undo, redo, canUndo, canRedo, setProject, markSaved, emptyProject, normalize, clip, playlist, cancelRecovery, saveRecovery, fromRecovery } from './state.js';
-import { P, video, importVideos, appendVideos, toggle, skip, step, nudgeRate, fullscreen, pause, seek, now } from './player.js';
+import { P, video, importVideos, appendVideos, toggle, skip, step, nudgeRate, fullscreen, leaveFullscreen, pause, seek, now } from './player.js';
 import { finishAll, hotkey, removeButton, saveTemplate, loadTemplate, resetTemplate } from './codewindow.js';
 import { removeSelected, duplicateSelected, setEdge, exportCsv, select } from './actions.js';
 import './timeline.js';
@@ -82,6 +82,7 @@ const commands = {
   modePlaylist: () => setMode('playlist'),
   modeStats: () => setMode('stats'),
   fullscreen,
+  'fullscreen-left': leaveFullscreen,
   help,
   'close-request': async () => {
     if (!(await mayLeave())) { window.api.stay(); return; }
@@ -91,7 +92,7 @@ const commands = {
   },
 };
 async function runCmd(c) {
-  if ($('dialog') && c !== 'close-request') return;
+  if ($('dialog') && c !== 'close-request' && c !== 'fullscreen-left') return;
   try { await (c.startsWith('open:') ? load(c.slice(5)) : commands[c]()); } catch (e) { await alertBox('Opération impossible', e.message); }
 }
 window.api.onMenu(runCmd);

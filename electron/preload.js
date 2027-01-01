@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld('api', {
   pickExport: call('pickExport'),
   exportClips: call('exportClips'),
   cancelJob: call('cancelJob'),
+  fullscreenReady: call('fullscreenReady'),
   reveal: call('reveal'),
   askSave: call('askSave'),
   startupFile: call('startupFile'),
