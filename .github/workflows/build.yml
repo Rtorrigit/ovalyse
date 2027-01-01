@@ -1,77 +1,75 @@
-# Fabrique Ovalyse pour Mac sur de vrais Mac (puce Apple et Intel), teste l'application installée,
-# puis la met en téléchargement dans « Releases » si tous les tests passent.
+# Fabrique Ovalyse pour Mac (Intel et puce Apple) sur un Mac Intel, teste la version Intel installée,
+# puis met les deux versions en téléchargement dans « Releases » si tous les tests passent.
+# La version pour puce Apple s'essaie ensuite à part : GitHub a peu de Mac de ce type.
 name: Version Mac
 on:
   push:
     branches: [main]
+    paths: ['app/**', 'electron/**', 'test/**', 'package*.json', '.github/**']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   mac:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: macos-26, arch: arm64, name: Apple-Silicon }
-          - { os: macos-15-intel, arch: x64, name: Intel }
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-15-intel
     timeout-minutes: 40
     defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: mkdir -p resultats sortie
-      - name: Fabriquer
-        run: |
-          set -o pipefail
-          { npm ci && node node_modules/electron/install.js && npm test && npx electron-builder --mac --${{ matrix.arch }} --publish never; } 2>&1 | tee resultats/1-fabrication.txt
-      - name: Installer depuis l'image disque et vérifier
+      - name: Fabriquer les deux versions
         run: |
           set -o pipefail
           {
             set -ex
-            cp dist/*.dmg "sortie/Ovalyse-Mac-${{ matrix.name }}.dmg"
-            hdiutil attach "sortie/Ovalyse-Mac-${{ matrix.name }}.dmg" -mountpoint /tmp/ovalyse -nobrowse
-            ls -la /tmp/ovalyse
-            cp -R /tmp/ovalyse/Ovalyse.app /Applications/
-            hdiutil detach /tmp/ovalyse
-            A=/Applications/Ovalyse.app
-            F="$A/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"
-            codesign --verify --deep --strict --verbose=2 "$A"
-            codesign --verify --verbose "$F"
-            codesign -dv "$A"
-            file "$A/Contents/MacOS/Ovalyse" "$F"
+            npm ci; node node_modules/electron/install.js; npm test
+            npx electron-builder --mac --x64 --publish never
+            cp dist/*-x64.dmg sortie/Ovalyse-Mac-Intel.dmg
+            FF=node_modules/ffmpeg-static/ffmpeg; cp $FF /tmp/ffmpeg-intel; rm $FF
+            npm_config_arch=arm64 node node_modules/ffmpeg-static/install.js
+            npx electron-builder --mac --arm64 --publish never
+            cp dist/*-arm64.dmg sortie/Ovalyse-Mac-Apple-Silicon.dmg
+            cp /tmp/ffmpeg-intel $FF
+          } 2>&1 | tee resultats/1-fabrication.txt
+      - name: Vérifier les images disque et installer la version Intel
+        run: |
+          set -o pipefail
+          {
+            set -ex
+            for N in Apple-Silicon Intel; do
+              hdiutil attach "sortie/Ovalyse-Mac-$N.dmg" -mountpoint /tmp/ovalyse -nobrowse -quiet
+              ls -la /tmp/ovalyse
+              rm -rf /Applications/Ovalyse.app; cp -R /tmp/ovalyse/Ovalyse.app /Applications/
+              hdiutil detach /tmp/ovalyse
+              A=/Applications/Ovalyse.app
+              F="$A/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"
+              codesign --verify --deep --strict "$A"; codesign --verify "$F"; codesign -dv "$A"
+              W=$([ $N = Intel ] && echo x86_64 || echo arm64)
+              [ "$(lipo -archs "$A/Contents/MacOS/Ovalyse")" = $W ]
+              [ "$(lipo -archs "$F")" = $W ]
+              defaults read "$A/Contents/Info" LSMinimumSystemVersion
+              du -sm "$A"
+            done
             "$F" -version | head -1
-            defaults read "$A/Contents/Info" LSMinimumSystemVersion
-            sw_vers
-            ls -l sortie
-            shasum -a 256 sortie/*
+            sw_vers; ls -l sortie; shasum -a 256 sortie/*
           } 2>&1 | tee resultats/2-installation.txt
       - name: Tester l'application installée
         env: { OVALYSE_EXE: /Applications/Ovalyse.app/Contents/MacOS/Ovalyse }
         run: |
           set -o pipefail
           node test/e2e.js 2>&1 | tee resultats/3-tests.txt
+      - name: Publier
+        run: |
+          V="v$(node -p 'require("./package.json").version')"
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "Ovalyse ${V#v}" --notes-file .github/telechargement.md --target "$GITHUB_SHA"
+          gh release upload "$V" sortie/*.dmg --clobber
       - name: Garder les résultats et les captures d'écran
         if: always()
         run: |
           cp "$(node -p 'require("os").tmpdir()')"/ovalyse-tests/*.png resultats/ || true
-          cd resultats && git init -q -b "resultats-${{ matrix.arch }}" && git add -A
+          cd resultats && git init -q -b resultats-x64 && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Résultats ${{ github.sha }} : ${{ job.status }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "resultats-${{ matrix.arch }}"
-      - uses: actions/upload-artifact@v4
-        with: { name: 'Ovalyse-Mac-${{ matrix.name }}', path: sortie, if-no-files-found: error }
-  publier:
-    needs: mac
-    runs-on: ubuntu-latest
-    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: mac, merge-multiple: true }
-      - run: |
-          V="v$(node -p 'require("./package.json").version')"
-          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "Ovalyse ${V#v}" --notes-file .github/telechargement.md --target "$GITHUB_SHA"
-          gh release upload "$V" mac/*.dmg --clobber
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" resultats-x64
