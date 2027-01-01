@@ -1,0 +1,12 @@
+saut le plus lent : 168 ms
+export de 170 s de clips en 32.8 s
+OK long : 7 vérifications, 70.7 s
+OK playlist : 21 vérifications, 31.2 s
+OK stats : 14 vérifications, 16.1 s
+assemblage : 1079 ms
+OK mi-temps : 15 vérifications, 35.0 s
+OK projet : 8 vérifications, 17.8 s
+ÉCHEC codage après 12 vérifications : TypeError: Cannot read properties of null (reading 'x')
+    at /Users/runner/work/ovalyse/ovalyse/test/app-codage.js:59:27
+    at async suite (/Users/runner/work/ovalyse/ovalyse/test/lib.js:76:5)
+console : []

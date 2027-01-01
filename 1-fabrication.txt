@@ -1,0 +1,92 @@
++ npm ci
+npm warn deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+added 300 packages, and audited 301 packages in 18s
+
+48 packages are looking for funding
+  run `npm fund` for details
+
+8 vulnerabilities (7 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   electron-winstaller@5.4.0 (install: node ./script/select-7z-arch.js)
+npm warn install-scripts   ffmpeg-static@5.3.0 (install: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ node node_modules/electron/install.js
++ npm test
+
+> ovalyse@1.1.0 test
+> node --test test/plan.test.js
+
+✔ clip sans dessin : un seul segment (2.206998ms)
+✔ dessin avec pause : lecture, arrêt, lecture (0.314131ms)
+✔ dessins au début et à la fin du clip : pas de segment vide (0.199334ms)
+✔ dessin hors du clip ignoré (0.195001ms)
+✔ dessin en lecture à cheval sur une pause (0.319298ms)
+✔ taille de sortie paire et jamais agrandie (0.234551ms)
+✔ noms de fichiers sûrs (1.381158ms)
+✔ lecture des infos ffmpeg (0.490213ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.618073
++ npx electron-builder --mac --x64 --publish never
+  • electron-builder  version=26.18.0 os=24.6.0
+  • loaded configuration  file=package.json ("build" field)
+  • executing @electron/rebuild  electronVersion=45.8.3 arch=x64 buildFromSource=false workspaceRoot=/Users/runner/work/ovalyse/ovalyse projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=x64 electron=45.8.3 appOutDir=dist/mac
+  • downloaded      label=electron progress=100%
+  • downloaded electron zip extracted successfully  output=/Users/runner/work/ovalyse/ovalyse/dist/mac
+  • searching for node modules  pm=npm searchDir=/Users/runner/work/ovalyse/ovalyse
+  • duplicate dependency references  dependencies=["debug@4.4.3"]
+  • downloaded      label=icons-bundle.tar.gz progress=100%
+  • signing         file=dist/mac/Ovalyse.app platform=darwin type=distribution identityName=- identityHash=none provisioningProfile=none
+  • skipped macOS notarization  reason=`notarize` options were unable to be generated
+  • building        target=macOS zip arch=x64 file=dist/Ovalyse-1.1.0-mac-x64.zip
+  • building        target=DMG arch=x64 file=dist/Ovalyse-1.1.0-mac-x64.dmg
+  • downloaded      label=7zip-darwin-x86_64.tar.gz progress=100%
+  • downloaded      label=dmgbuild-bundle-x86_64-75c8a6c.tar.gz progress=100%
+  • building block map  blockMapFile=dist/Ovalyse-1.1.0-mac-x64.dmg.blockmap
+  • building block map  blockMapFile=dist/Ovalyse-1.1.0-mac-x64.zip.blockmap
++ cp dist/Ovalyse-1.1.0-mac-x64.dmg sortie/Ovalyse-Mac-Intel.dmg
++ FF=node_modules/ffmpeg-static/ffmpeg
++ cp node_modules/ffmpeg-static/ffmpeg /tmp/ffmpeg-intel
++ rm node_modules/ffmpeg-static/ffmpeg
++ npm_config_arch=arm64
++ node node_modules/ffmpeg-static/install.js
++ npx electron-builder --mac --arm64 --publish never
+  • electron-builder  version=26.18.0 os=24.6.0
+  • loaded configuration  file=package.json ("build" field)
+  • executing @electron/rebuild  electronVersion=45.8.3 arch=arm64 buildFromSource=false workspaceRoot=/Users/runner/work/ovalyse/ovalyse projectDir=./ appDir=./
+  • installing native dependencies  arch=arm64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=arm64 electron=45.8.3 appOutDir=dist/mac-arm64
+  • downloaded      label=electron progress=100%
+  • downloaded electron zip extracted successfully  output=/Users/runner/work/ovalyse/ovalyse/dist/mac-arm64
+  • searching for node modules  pm=npm searchDir=/Users/runner/work/ovalyse/ovalyse
+  • duplicate dependency references  dependencies=["debug@4.4.3"]
+  • signing         file=dist/mac-arm64/Ovalyse.app platform=darwin type=distribution identityName=- identityHash=none provisioningProfile=none
+  • skipped macOS notarization  reason=`notarize` options were unable to be generated
+  • building        target=macOS zip arch=arm64 file=dist/Ovalyse-1.1.0-mac-arm64.zip
+  • building        target=DMG arch=arm64 file=dist/Ovalyse-1.1.0-mac-arm64.dmg
+  • building block map  blockMapFile=dist/Ovalyse-1.1.0-mac-arm64.dmg.blockmap
+  • building block map  blockMapFile=dist/Ovalyse-1.1.0-mac-arm64.zip.blockmap
++ cp dist/Ovalyse-1.1.0-mac-arm64.dmg sortie/Ovalyse-Mac-Apple-Silicon.dmg
++ cp /tmp/ffmpeg-intel node_modules/ffmpeg-static/ffmpeg

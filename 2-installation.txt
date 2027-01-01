@@ -1,0 +1,94 @@
++ for N in Apple-Silicon Intel
++ hdiutil attach sortie/Ovalyse-Mac-Apple-Silicon.dmg -mountpoint /tmp/ovalyse -nobrowse -quiet
++ ls -la /tmp/ovalyse
+total 424
+drwxr-xr-x@ 7 runner  staff     306 Jan  1 19:39 .
+drwxrwxrwt  6 root    wheel     192 Jan  1 19:40 ..
+-rw-r--r--  1 runner  staff   37298 Jan  1 19:39 .background.tiff
+-rw-r--r--  1 runner  staff   16388 Jan  1 19:39 .DS_Store
+-rw-r--r--  1 runner  staff  147557 Jan  1 19:39 .VolumeIcon.icns
+lrwxr-xr-x  1 runner  staff      13 Jan  1 19:39 Applications -> /Applications
+drwxr-xr-x  3 runner  staff     102 Jan  1 19:38 Ovalyse.app
++ rm -rf /Applications/Ovalyse.app
++ cp -R /tmp/ovalyse/Ovalyse.app /Applications/
++ hdiutil detach /tmp/ovalyse
+"disk4" ejected.
++ A=/Applications/Ovalyse.app
++ F=/Applications/Ovalyse.app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg
++ codesign --verify --deep --strict /Applications/Ovalyse.app
++ codesign --verify /Applications/Ovalyse.app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg
++ codesign -dv /Applications/Ovalyse.app
+Executable=/Applications/Ovalyse.app/Contents/MacOS/Ovalyse
+Identifier=fr.ovalyse.app
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=615 flags=0x2(adhoc) hashes=9+7 location=embedded
+Signature=adhoc
+Info.plist entries=33
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=21
+Internal requirements count=0 size=12
+++ '[' Apple-Silicon = Intel ']'
+++ echo arm64
++ W=arm64
+++ lipo -archs /Applications/Ovalyse.app/Contents/MacOS/Ovalyse
++ '[' arm64 = arm64 ']'
+++ lipo -archs /Applications/Ovalyse.app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg
++ '[' arm64 = arm64 ']'
++ defaults read /Applications/Ovalyse.app/Contents/Info LSMinimumSystemVersion
+13.0
++ du -sm /Applications/Ovalyse.app
+303	/Applications/Ovalyse.app
++ for N in Apple-Silicon Intel
++ hdiutil attach sortie/Ovalyse-Mac-Intel.dmg -mountpoint /tmp/ovalyse -nobrowse -quiet
++ ls -la /tmp/ovalyse
+total 424
+drwxr-xr-x@ 7 runner  staff     306 Jan  1 19:37 .
+drwxrwxrwt  6 root    wheel     192 Jan  1 19:41 ..
+-rw-r--r--  1 runner  staff   37298 Jan  1 19:37 .background.tiff
+-rw-r--r--  1 runner  staff   16388 Jan  1 19:37 .DS_Store
+-rw-r--r--  1 runner  staff  147557 Jan  1 19:36 .VolumeIcon.icns
+lrwxr-xr-x  1 runner  staff      13 Jan  1 19:37 Applications -> /Applications
+drwxr-xr-x  3 runner  staff     102 Jan  1 19:35 Ovalyse.app
++ rm -rf /Applications/Ovalyse.app
++ cp -R /tmp/ovalyse/Ovalyse.app /Applications/
++ hdiutil detach /tmp/ovalyse
+"disk4" ejected.
++ A=/Applications/Ovalyse.app
++ F=/Applications/Ovalyse.app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg
++ codesign --verify --deep --strict /Applications/Ovalyse.app
++ codesign --verify /Applications/Ovalyse.app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg
++ codesign -dv /Applications/Ovalyse.app
+Executable=/Applications/Ovalyse.app/Contents/MacOS/Ovalyse
+Identifier=fr.ovalyse.app
+Format=app bundle with Mach-O thin (x86_64)
+CodeDirectory v=20400 size=455 flags=0x2(adhoc) hashes=4+7 location=embedded
+Signature=adhoc
+Info.plist entries=33
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=21
+Internal requirements count=0 size=12
+++ '[' Intel = Intel ']'
+++ echo x86_64
++ W=x86_64
+++ lipo -archs /Applications/Ovalyse.app/Contents/MacOS/Ovalyse
++ '[' x86_64 = x86_64 ']'
+++ lipo -archs /Applications/Ovalyse.app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg
++ '[' x86_64 = x86_64 ']'
++ defaults read /Applications/Ovalyse.app/Contents/Info LSMinimumSystemVersion
+13.0
++ du -sm /Applications/Ovalyse.app
+342	/Applications/Ovalyse.app
++ /Applications/Ovalyse.app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg -version
++ head -1
+ffmpeg version 6.1.1-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2000-2023 the FFmpeg developers
++ sw_vers
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
++ ls -l sortie
+total 572352
+-rw-r--r--@ 1 runner  staff  139953357 Jan  1 19:40 Ovalyse-Mac-Apple-Silicon.dmg
+-rw-r--r--@ 1 runner  staff  153087381 Jan  1 19:38 Ovalyse-Mac-Intel.dmg
++ shasum -a 256 sortie/Ovalyse-Mac-Apple-Silicon.dmg sortie/Ovalyse-Mac-Intel.dmg
+4d117c2a463804097af81135f22d5da9118f9111f7929a2c03250e442d8f5fd3  sortie/Ovalyse-Mac-Apple-Silicon.dmg
+b7ad5a37f5f74cc75705c6ab440c1f35fc6a35b9cce3127d83684ac08a2f55b5  sortie/Ovalyse-Mac-Intel.dmg
