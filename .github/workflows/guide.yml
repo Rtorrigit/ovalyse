@@ -1,9 +1,9 @@
 # Suit le guide d'installation sur des Mac neufs, en français, photographie chaque étape,
 # puis passe tous les tests sur l'application téléchargée.
-name: Essai du guide
+name: Essai puce Apple
 on:
   push:
-    branches: [guide]
+    branches: [puce]
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,6 @@ jobs:
         include:
           - { os: macos-15, file: Ovalyse-Mac-Apple-Silicon.dmg }
           - { os: macos-26, file: Ovalyse-Mac-Apple-Silicon.dmg }
-          - { os: macos-15-intel, file: Ovalyse-Mac-Intel.dmg }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     defaults: { run: { shell: bash } }
