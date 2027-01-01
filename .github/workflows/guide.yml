@@ -1,0 +1,76 @@
+# Suit le guide d'installation sur des Mac neufs, en français, photographie chaque étape,
+# puis passe tous les tests sur l'application téléchargée.
+name: Essai du guide
+on:
+  push:
+    branches: [guide]
+permissions:
+  contents: write
+jobs:
+  essai:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, file: Ovalyse-Mac-Apple-Silicon.dmg }
+          - { os: macos-26, file: Ovalyse-Mac-Apple-Silicon.dmg }
+          - { os: macos-15-intel, file: Ovalyse-Mac-Intel.dmg }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: Suivre le guide
+        run: |
+          set +e
+          mkdir -p r && cd r
+          exec > >(tee journal.txt) 2>&1
+          set -x
+          sw_vers; uname -m
+          defaults write -g AppleLanguages -array fr-FR; defaults write -g AppleLocale fr_FR
+          sudo defaults write /Library/Preferences/.GlobalPreferences AppleLanguages -array fr-FR
+          killall cfprefsd Finder Dock SystemUIServer ControlCenter NotificationCenter CoreServicesUIAgent
+          sudo spctl --global-enable || sudo spctl --master-enable
+          spctl --status
+          sleep 6
+          # Téléchargement public, sans compte
+          D=~/Downloads/${{ matrix.file }}
+          curl -fL --retry 3 -o "$D" "https://github.com/${{ github.repository }}/releases/latest/download/${{ matrix.file }}" || exit 1
+          ls -l "$D"; shasum -a 256 "$D"
+          xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "$D"
+          open "$D"; sleep 12; screencapture -x 1-image-disque.png
+          V=$(ls -d /Volumes/Ovalyse* | head -1); ls -la "$V"
+          cp -R "$V/Ovalyse.app" /Applications/ || exit 1
+          xattr -r -w com.apple.quarantine "0183;$(printf %x "$(date +%s)");Safari;$(uuidgen)" /Applications/Ovalyse.app
+          spctl --assess --type execute --verbose=4 /Applications/Ovalyse.app
+          osascript -e 'tell application "Finder" to close every window' & sleep 3
+          open /Applications/Ovalyse.app & sleep 14; screencapture -x 2-blocage.png
+          pgrep -lf Ovalyse.app || echo "application bien bloquée"
+          killall CoreServicesUIAgent
+          open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 14; screencapture -x 3-reglages.png
+          killall "System Settings"
+          open "/System/Library/CoreServices/Applications/About This Mac.app"
+          sleep 6; screencapture -x 4-a-propos.png
+          killall "About This Mac"
+          # Une fois l'application autorisée, elle s'ouvre comme n'importe quelle autre
+          xattr -dr com.apple.quarantine /Applications/Ovalyse.app
+          open /Applications/Ovalyse.app; sleep 15; screencapture -x 5-ouverte.png
+          pgrep -lf Ovalyse.app/Contents/MacOS | head -3
+          osascript -e 'quit app "Ovalyse"'; sleep 3; killall Ovalyse
+          hdiutil detach "$V"
+          exit 0
+      - uses: actions/checkout@v4
+        with: { path: code }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Tester l'application téléchargée
+        env: { OVALYSE_EXE: /Applications/Ovalyse.app/Contents/MacOS/Ovalyse }
+        run: |
+          set -o pipefail
+          cd code && npm ci && node test/e2e.js 2>&1 | tee "$GITHUB_WORKSPACE/r/tests.txt"
+      - name: Garder les images
+        if: always()
+        run: |
+          cp "$(node -p 'require("os").tmpdir()')"/ovalyse-tests/*.png r/ || true
+          cd r && git init -q -b "essai-${{ matrix.os }}" && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Essai du guide : ${{ job.status }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "essai-${{ matrix.os }}"
