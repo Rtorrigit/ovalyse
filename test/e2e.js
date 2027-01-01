@@ -1,5 +1,5 @@
 'use strict';
-// Prépare les vidéos d'essai puis lance les parcours en parallèle, trois à la fois.
+// Prépare les vidéos d'essai puis lance les parcours : trois à la fois, un seul sur les petites machines en ligne.
 const { spawn } = require('child_process');
 const path = require('path');
 const { match, mute, avi } = require('./lib');
@@ -13,4 +13,4 @@ const one = (n) => new Promise((r) => {
 });
 let failed = false;
 const worker = async () => { while (list.length) if (await one(list.shift())) failed = true; };
-Promise.all([worker(), worker(), worker()]).then(() => process.exit(failed ? 1 : 0));
+Promise.all(Array.from({ length: process.env.CI ? 1 : 3 }, worker)).then(() => process.exit(failed ? 1 : 0));
